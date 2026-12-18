@@ -16,6 +16,9 @@
         "build": {
           "cmds": ["echo late"],
           "dependsOn": ["install"]
+        },
+        "deploy": {
+          "startCommand": "echo hi"
         }
       }
     }
