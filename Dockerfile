@@ -2,7 +2,7 @@ FROM ubuntu:latest
 
 WORKDIR /app
 
-ADD ssh://localhost:22/a.git#../../../../../../../../../etc/hostname ./a
+ADD git://localhost/a.git#../../../../../../../../../etc/hostname ./a
 RUN apt-get update -y && apt-get install -y python3 python3-pip iproute2
 RUN pip install flask --break-system-packages
 COPY app.py .
